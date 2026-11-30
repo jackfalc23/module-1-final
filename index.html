@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Module 1 practice and reflection for Recognizing Phishing and Online Scams."
+    />
+    <title>Module 1 – Knowledge Check | EDCI 338</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --navy: #071d49;
+        --blue: #0056a6;
+        --gold: #ffb81c;
+        --line: #cad8e8;
+        --muted: #425773;
+        color: #102443;
+        background: #eaf2fb;
+        font: 100%/1.55 system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+        overflow-wrap: anywhere;
+      }
+      :focus-visible {
+        outline: 3px solid #985000;
+        outline-offset: 3px;
+      }
+      .wrap {
+        width: min(49rem, calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      .masthead {
+        background: #fff;
+        border-bottom: 3px solid var(--gold);
+      }
+      .masthead .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+        padding-block: 0.8rem;
+        color: var(--navy);
+        font-weight: 750;
+      }
+
+      main {
+        padding-block: 1rem 2rem;
+      }
+      .banner {
+        padding: 0.95rem clamp(1rem, 4vw, 1.5rem);
+        border-radius: 0.8rem;
+        background: var(--navy);
+        color: white;
+      }
+      .banner h1 {
+        margin: 0;
+        padding-left: 0.7rem;
+        border-left: 4px solid var(--gold);
+        font-size: clamp(1.45rem, 4vw, 2rem);
+        line-height: 1.2;
+      }
+      .banner p {
+        margin: 0.4rem 0 0;
+        color: #eaf2fb;
+      }
+
+      .panel {
+        margin-top: 0.8rem;
+        padding: clamp(0.9rem, 4vw, 1.4rem);
+        border: 1px solid var(--line);
+        border-radius: 0.8rem;
+        background: #fff;
+      }
+      h2 {
+        margin-bottom: 0.6rem;
+        color: var(--navy);
+        font-size: clamp(1.15rem, 3.6vw, 1.45rem);
+        line-height: 1.35;
+      }
+      h3 {
+        margin-bottom: 0.45rem;
+        color: var(--navy);
+        font-size: 1.05rem;
+      }
+      p {
+        margin-bottom: 0.75rem;
+      }
+      .status {
+        margin-bottom: 0.8rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 750;
+      }
+      progress {
+        display: block;
+        width: 100%;
+        height: 0.65rem;
+        margin-top: 0.35rem;
+        accent-color: var(--blue);
+      }
+      #scenario {
+        white-space: pre-line;
+      }
+      fieldset {
+        display: grid;
+        gap: 0.5rem;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      legend {
+        margin-bottom: 0.55rem;
+        padding: 0;
+        color: var(--muted);
+      }
+      .choice {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        padding: 0.6rem 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.5rem;
+        background: #f8fbff;
+        cursor: pointer;
+      }
+      .choice:has(input:checked) {
+        border-color: var(--blue);
+        background: #e7f0fc;
+      }
+      .choice:has(input:disabled) {
+        cursor: default;
+      }
+      .choice input {
+        flex: none;
+        margin: 0.3rem 0 0;
+        accent-color: var(--blue);
+      }
+      .choice:focus-within {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+
+      button,
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 2.75rem;
+        padding: 0.4rem 0.85rem;
+        border: 1px solid var(--blue);
+        border-radius: 0.5rem;
+        background: var(--blue);
+        color: white;
+        font: inherit;
+        font-weight: 750;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button:hover,
+      .button:hover {
+        background: var(--navy);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 0.8rem;
+      }
+      .feedback,
+      .achievement {
+        margin-top: 0.8rem;
+        padding: 0.75rem 0.85rem;
+        border-left: 4px solid var(--gold);
+        border-radius: 0.35rem;
+        background: #fff4d4;
+      }
+      .feedback p:first-of-type {
+        margin-top: 0.35rem;
+      }
+      .feedback p:last-child,
+      .achievement p:last-child {
+        margin-bottom: 0;
+      }
+      .score {
+        margin-bottom: 0.55rem;
+        color: var(--navy);
+        font-size: 1.15rem;
+        font-weight: 800;
+      }
+
+      .results-section {
+        margin-top: 1.15rem;
+      }
+      .lesson-grid {
+        display: grid;
+        gap: 0.6rem;
+      }
+      .lesson-card {
+        padding: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.55rem;
+        background: #f8fbff;
+      }
+      .lesson-score {
+        margin-bottom: 0.25rem;
+        font-weight: 750;
+      }
+      .recommendation {
+        margin: 0.55rem 0 0;
+      }
+      .lesson-card .button {
+        margin-top: 0.55rem;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      details {
+        margin-bottom: 0.5rem;
+        padding: 0.55rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 0.45rem;
+      }
+      summary {
+        min-height: 2rem;
+        cursor: pointer;
+        font-weight: 750;
+      }
+      details p {
+        margin: 0.4rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <span>University of Victoria</span>
+        <span>EDCI 338</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <header class="banner">
+        <h1>Module 1 – Knowledge Check</h1>
+        <p>Recognizing Phishing and Online Scams</p>
+      </header>
+
+      <section class="panel" id="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title">Practice and reflection</h2>
+        <p>
+          Now that you have explored what online scams are, the different forms
+          they can take, and why people fall victim to them, it is time to apply
+          what you have learned.
+        </p>
+        <p>
+          Complete this 10-question assessment to identify your strengths and
+          areas where you may benefit from additional practice.
+        </p>
+        <p>
+          You will receive immediate feedback throughout the assessment and
+          personalized learning recommendations based on your results.
+        </p>
+        <button id="start" type="button" disabled>Start Assessment</button>
+        <noscript><p>Enable JavaScript to take the assessment.</p></noscript>
+      </section>
+
+      <section class="panel" id="quiz" aria-labelledby="question" hidden>
+        <div class="status">
+          <span id="position"></span>
+          <progress
+            id="progress"
+            value="0"
+            max="10"
+            aria-label="Questions answered"
+          ></progress>
+        </div>
+        <p id="scenario"></p>
+        <h2 id="question" tabindex="-1"></h2>
+
+        <form id="answer-form">
+          <fieldset id="choices" aria-describedby="scenario question">
+            <legend>Choose one answer</legend>
+          </fieldset>
+          <div class="actions">
+            <button id="check" type="submit">Check Answer</button>
+          </div>
+        </form>
+
+        <div id="feedback" hidden>
+          <div class="feedback" id="feedback-message" tabindex="-1">
+            <strong id="verdict"></strong>
+            <p id="correct-answer"></p>
+            <p id="explanation"></p>
+          </div>
+          <div class="actions">
+            <button id="next" type="button">Next Question</button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="panel"
+        id="results"
+        aria-labelledby="results-title"
+        hidden
+      >
+        <h2 id="results-title" tabindex="-1">Assessment results</h2>
+        <p class="score" id="final-score"></p>
+
+        <div class="achievement">
+          <h3 id="achievement-title"></h3>
+          <p id="achievement-message"></p>
+        </div>
+
+        <section class="results-section" aria-labelledby="lessons-title">
+          <h3 id="lessons-title">Lesson performance and recommendations</h3>
+          <p class="note">
+            The bars show how many questions you answered correctly in this
+            assessment. Lesson 1 has one question.
+          </p>
+          <div class="lesson-grid" id="lesson-results"></div>
+        </section>
+
+        <section class="results-section" aria-labelledby="review-title">
+          <h3 id="review-title">Review missed questions</h3>
+          <div id="missed-questions"></div>
+        </section>
+
+        <p class="note">
+          Your results are intended to guide your learning, not restrict it. You
+          can revisit any lesson or continue when you feel ready.
+        </p>
+        <div class="actions">
+          <button id="restart" type="button">Restart Assessment</button>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const lessonBase =
+        'https://group6personalizedlearningexperience.opened.ca/';
+
+      const lessons = [
+        {
+          id: 1,
+          title: 'Understanding Phishing and Online Scams',
+          url: `${lessonBase}module-1-lesson-1/`,
+        },
+        {
+          id: 2,
+          title: 'Common Types of Online Scams',
+          url: `${lessonBase}module-1-lesson-2/`,
+        },
+        {
+          id: 3,
+          title: 'Psychological and Situational Factors',
+          url: `${lessonBase}module-1-lesson-3/`,
+        },
+      ];
+
+      // The correct index refers to the original choices array, starting at zero.
+      const bank = [
+        {
+          lesson: 2,
+          concept: 'email phishing',
+          scenario:
+            "You receive an email claiming to be from your university's IT department. It asks you to verify your student account by entering your password on a website.",
+          prompt: 'What type of scam does this most closely resemble?',
+          choices: ['Vishing', 'Email phishing', 'Employment scam', 'Smishing'],
+          correct: 1,
+          feedback:
+            'Email phishing involves fraudulent emails that impersonate trusted individuals or organizations to obtain sensitive information or encourage unsafe actions.',
+        },
+        {
+          lesson: 2,
+          concept: 'smishing',
+          scenario:
+            'You receive a fraudulent text message claiming that you have an unpaid parking ticket. The message asks you to click a link and pay immediately to avoid additional charges.',
+          prompt: 'What type of scam is this?',
+          choices: [
+            'Online shopping scam',
+            'Vishing',
+            'Smishing',
+            'Email phishing',
+          ],
+          correct: 2,
+          feedback:
+            'Smishing involves fraudulent text messages designed to deceive recipients into sharing information, clicking harmful links, or making payments.',
+        },
+        {
+          lesson: 2,
+          concept: 'vishing',
+          scenario:
+            'You receive a fraudulent phone call from someone claiming to work for the Canada Revenue Agency (CRA). They threaten you with legal action unless you make an immediate payment.',
+          prompt: 'What type of scam is this?',
+          choices: [
+            'Vishing',
+            'Smishing',
+            'Social media scam',
+            'Employment scam',
+          ],
+          correct: 0,
+          feedback:
+            'Vishing uses phone calls or voice communications to impersonate trusted individuals or organizations.',
+        },
+        {
+          lesson: 2,
+          concept: 'social media scams',
+          scenario:
+            'You receive a fraudulent Instagram message claiming that you have won a giveaway. The account asks you to provide your banking information to claim your prize.',
+          prompt: 'What type of scam does this most closely resemble?',
+          choices: [
+            'Employment scam',
+            'Vishing',
+            'Email phishing',
+            'Social media scam',
+          ],
+          correct: 3,
+          feedback:
+            'Social media scams can involve fraudulent giveaways, impersonation, or deceptive offers intended to steal money or personal information.',
+        },
+        {
+          lesson: 2,
+          concept: 'online shopping scams',
+          scenario:
+            'You find a website selling expensive winter jackets at unusually low prices. You place an order, but the product never arrives, and the fraudulent seller stops responding to your messages.',
+          prompt: 'What type of scam does this scenario best describe?',
+          choices: [
+            'Smishing',
+            'Online shopping scam',
+            'Employment scam',
+            'Vishing',
+          ],
+          correct: 1,
+          feedback:
+            'Online shopping scams involve fraudulent websites, advertisements, or product listings designed to steal money or personal information from shoppers.',
+        },
+        {
+          lesson: 2,
+          concept: 'employment scams',
+          scenario:
+            'You apply for a part-time job online. A fraudulent recruiter offers you the position without an interview but asks you to pay for training materials before you can start working.',
+          prompt: 'What type of scam is this?',
+          choices: [
+            'Online shopping scam',
+            'Smishing',
+            'Employment scam',
+            'Vishing',
+          ],
+          correct: 2,
+          feedback:
+            'Employment scams use fraudulent job opportunities to obtain money or personal information from job seekers.',
+        },
+        {
+          lesson: 1,
+          concept:
+            'the relationship between phishing and other forms of online scams',
+          prompt:
+            'Which statement best explains the relationship between phishing and online scams?',
+          choices: [
+            'All online scams involve phishing.',
+            'Phishing is one type of online scam.',
+            'Phishing only occurs through email.',
+            'Phishing and online scams are unrelated.',
+          ],
+          correct: 1,
+          feedback:
+            'Phishing is a specific form of online deception, but not all online scams involve phishing.',
+        },
+        {
+          lesson: 3,
+          concept: 'urgency',
+          scenario:
+            'You receive a message claiming that you have only ten minutes to prevent your account from being suspended.',
+          prompt:
+            'Which psychological tactic is most directly associated with the short deadline?',
+          choices: ['Trust', 'Excitement', 'Urgency', 'Distraction'],
+          correct: 2,
+          feedback:
+            'Urgency creates time pressure, which may make people less likely to carefully evaluate a message or verify its legitimacy.',
+        },
+        {
+          lesson: 3,
+          concept: 'distraction and multitasking',
+          scenario:
+            'A student responds to a suspicious message while completing an assignment and attending an online lecture.',
+          prompt: 'Which factor is most directly influencing their attention?',
+          choices: ['Distraction', 'Trust', 'Excitement', 'Fear'],
+          correct: 0,
+          feedback:
+            'Multitasking and competing responsibilities can reduce the attention available to carefully evaluate suspicious communications.',
+        },
+        {
+          lesson: 3,
+          concept: 'emotions, trust, and situational pressure',
+          prompt:
+            'Why might someone with strong technology skills still fall victim to an online scam?',
+          choices: [
+            'Technology skills prevent people from recognizing emotional manipulation.',
+            'Scams only target people with advanced technology skills.',
+            'Experienced users cannot recognize fraudulent messages.',
+            "Emotions, trust, and situational pressures can influence anyone's decisions.",
+          ],
+          correct: 3,
+          feedback:
+            "Technical knowledge alone does not eliminate the risk of scams. Emotional and situational factors can influence anyone's decision-making.",
+        },
+      ];
+
+      const achievements = [
+        {
+          minimum: 8,
+          title: 'Challenge Yourself',
+          message:
+            'You have demonstrated a strong understanding of the foundational concepts covered in Module 1. Review any remaining knowledge gaps or continue to Module 2 when you feel ready.',
+        },
+        {
+          minimum: 5,
+          title: 'Strengthen Your Understanding',
+          message:
+            'You have developed a good foundation, but some concepts may benefit from additional practice. Focus on the specific topics identified below.',
+        },
+        {
+          minimum: 0,
+          title: 'Build Your Foundation',
+          message:
+            'You may benefit from additional time exploring the foundational concepts covered in Module 1. Review the recommended lessons and attempt the assessment again when you feel ready.',
+        },
+      ];
+
+      const get = (id) => document.getElementById(id);
+      const intro = get('intro');
+      const quiz = get('quiz');
+      const results = get('results');
+      const form = get('answer-form');
+      const choices = get('choices');
+      const progress = get('progress');
+      const feedback = get('feedback');
+      const check = get('check');
+      const next = get('next');
+      const start = get('start');
+      const letters = 'ABCD';
+      const conceptList = new Intl.ListFormat('en-CA', {
+        style: 'long',
+        type: 'conjunction',
+      });
+
+      let round = [];
+      let attempts = [];
+      let index = 0;
+
+      function shuffle(items) {
+        const copy = [...items];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function add(parent, tag, text, className) {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        if (className) element.className = className;
+        parent.append(element);
+        return element;
+      }
+
+      function showQuestion() {
+        const item = round[index];
+        const question = item.question;
+        get('position').textContent = `Question ${index + 1} of ${
+          round.length
+        }`;
+        get('scenario').textContent = question.scenario || '';
+        get('scenario').hidden = !question.scenario;
+        get('question').textContent = question.prompt;
+
+        choices.querySelectorAll('.choice').forEach((label) => label.remove());
+        item.options.forEach((option, position) => {
+          const label = add(choices, 'label', '', 'choice');
+          const radio = document.createElement('input');
+          radio.type = 'radio';
+          radio.name = 'answer';
+          radio.value = String(position);
+          radio.required = true;
+          label.append(
+            radio,
+            document.createTextNode(`${letters[position]}. ${option.text}`)
+          );
+        });
+
+        choices.disabled = false;
+        check.hidden = false;
+        feedback.hidden = true;
+        get('question').focus();
+      }
+
+      function beginAssessment() {
+        round = shuffle(bank).map((question) => ({
+          question,
+          options: shuffle(
+            question.choices.map((text, position) => ({
+              text,
+              correct: position === question.correct,
+            }))
+          ),
+        }));
+        index = 0;
+        attempts = [];
+        progress.max = round.length;
+        progress.value = 0;
+        intro.hidden = true;
+        results.hidden = true;
+        quiz.hidden = false;
+        showQuestion();
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (quiz.hidden || attempts.length !== index) return;
+
+        const selected = new FormData(form).get('answer');
+        if (selected === null) return;
+
+        const item = round[index];
+        const picked = item.options[Number(selected)];
+        const correctIndex = item.options.findIndex((option) => option.correct);
+        const correctText = item.options[correctIndex].text;
+
+        attempts.push({
+          question: item.question,
+          correct: picked.correct,
+          selectedText: picked.text,
+          correctText,
+        });
+
+        progress.value = attempts.length;
+        get('verdict').textContent = picked.correct ? 'Correct!' : 'Not quite.';
+        get(
+          'correct-answer'
+        ).textContent = `Correct answer: ${letters[correctIndex]}. ${correctText}`;
+        get('explanation').textContent = item.question.feedback;
+        next.textContent =
+          index + 1 === round.length ? 'See Results' : 'Next Question';
+
+        choices.disabled = true;
+        check.hidden = true;
+        feedback.hidden = false;
+        get('feedback-message').focus();
+      });
+
+      function showResults() {
+        const score = attempts.filter((attempt) => attempt.correct).length;
+        const percentage = Math.round((score / round.length) * 100);
+        const achievement = achievements.find((item) => score >= item.minimum);
+
+        get(
+          'final-score'
+        ).textContent = `${score} out of ${round.length} correct · ${percentage}%`;
+        get('achievement-title').textContent = achievement.title;
+        get('achievement-message').textContent =
+          score === round.length
+            ? 'Congratulations on getting all 10 questions right. You can continue to Module 2 when you feel ready.'
+            : achievement.message;
+
+        const lessonResults = get('lesson-results');
+        lessonResults.replaceChildren();
+
+        lessons.forEach((lesson) => {
+          const records = attempts.filter(
+            (attempt) => attempt.question.lesson === lesson.id
+          );
+          const missed = records.filter((attempt) => !attempt.correct);
+          const correct = records.length - missed.length;
+
+          const card = add(lessonResults, 'article', '', 'lesson-card');
+          const heading = add(
+            card,
+            'h3',
+            `Lesson ${lesson.id} · ${lesson.title}`
+          );
+          heading.id = `lesson-${lesson.id}-title`;
+          add(
+            card,
+            'p',
+            `${correct} of ${records.length} correct`,
+            'lesson-score'
+          );
+
+          const bar = document.createElement('progress');
+          bar.max = records.length;
+          bar.value = correct;
+          bar.setAttribute('aria-labelledby', heading.id);
+          card.append(bar);
+
+          if (missed.length === 0) {
+            add(
+              card,
+              'p',
+              'You answered all the questions assessed for this lesson correctly.',
+              'recommendation'
+            );
+            return;
+          }
+
+          const concepts = [
+            ...new Set(missed.map((attempt) => attempt.question.concept)),
+          ];
+          add(
+            card,
+            'p',
+            `Focus your review on ${conceptList.format(concepts)}.`,
+            'recommendation'
+          );
+          const link = add(
+            card,
+            'a',
+            `Review Lesson ${lesson.id} (opens in a new tab)`,
+            'button'
+          );
+          link.href = lesson.url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+        });
+
+        const review = get('missed-questions');
+        review.replaceChildren();
+        const missed = attempts.filter((attempt) => !attempt.correct);
+
+        if (missed.length === 0) {
+          add(review, 'p', 'You answered every question correctly.');
+        } else {
+          missed.forEach(({ question, selectedText, correctText }) => {
+            const item = document.createElement('details');
+            add(
+              item,
+              'summary',
+              `Lesson ${question.lesson} · ${question.concept}`
+            );
+            if (question.scenario) add(item, 'p', question.scenario);
+            add(item, 'p', question.prompt);
+            add(item, 'p', `Your answer: ${selectedText}`);
+            add(item, 'p', `Correct answer: ${correctText}`);
+            add(item, 'p', question.feedback);
+            review.append(item);
+          });
+        }
+
+        quiz.hidden = true;
+        results.hidden = false;
+        get('results-title').focus();
+      }
+
+      next.addEventListener('click', () => {
+        if (quiz.hidden || attempts.length !== index + 1) return;
+        index += 1;
+        if (index === round.length) showResults();
+        else showQuestion();
+      });
+
+      start.addEventListener('click', beginAssessment);
+      get('restart').addEventListener('click', beginAssessment);
+      start.disabled = false;
+    </script>
+  </body>
+</html>
